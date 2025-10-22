@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Agencia Viajes - Página Principal</title>
+    <meta name="description" content="Agencia de viajes: destinos, paquetes, ofertas y contacto. Reserva tu próxima aventura con nosotros." />
+
+    <style>
+        :root{
+            --primary:#0b7285;
+            --accent:#ffd166;
+            --muted:#6c757d;
+            --bg:#f7f9fb;
+            --card:#ffffff;
+            --radius:12px;
+            /* Colores pensados para legibilidad sobre fondos blancos */
+            --text-on-white: #111827; /* color principal sobre blanco */
+            --muted-on-white: #475569; /* texto secundario sobre blanco */
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        *{box-sizing:border-box}
+        body{
+            margin:0;
+            background:var(--bg);
+            color:#1f2937;
+            line-height:1.4;
+            -webkit-font-smoothing:antialiased;
+        }
+        header{
+            background:linear-gradient(90deg, rgba(11,114,133,0.95), rgba(11,114,133,0.85));
+            color:white;
+            padding:18px 20px;
+            position:sticky;
+            top:0;
+            z-index:10;
+            box-shadow:0 2px 8px rgba(3,7,18,0.08);
+        }
+        .container{max-width:1100px;margin:0 auto;padding:20px;}
+        .nav{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:12px;
+        }
+        .brand{display:flex;gap:12px;align-items:center;font-weight:600}
+        .logo{
+            width:44px;height:44px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#333;font-weight:700;
+            box-shadow:0 3px 8px rgba(0,0,0,0.12);
+        }
+        nav a{color:rgba(255,255,255,0.95);text-decoration:none;margin-left:14px;font-weight:500}
+        .cta{
+            background:white;color:var(--primary);padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;
+            box-shadow:0 2px 6px rgba(2,6,23,0.12)
+        }
+
+        /* Hero */
+        .hero{
+            display:grid;
+            grid-template-columns:1fr;
+            gap:20px;
+            align-items:center;
+            padding:40px 0 60px;
+        }
+        .hero-inner{
+            display:flex;
+            flex-direction:column;
+            gap:18px;
+            align-items:flex-start;
+        }
+        .hero h1{
+            font-size:clamp(26px,4vw,40px);
+            margin:0;
+            color:white;
+            line-height:1.05;
+        }
+        .hero p{color:rgba(255,255,255,0.95);margin:0;max-width:62ch}
+        .searchbar{
+            margin-top:6px;
+            display:flex;
+            background:rgba(255,255,255,0.12);
+            padding:10px;border-radius:12px;
+            gap:8px;width:100%;
+            max-width:760px;
+        }
+        .searchbar input, .searchbar select{
+            border:0;background:transparent;color:white;outline:none;padding:8px;font-size:15px;
+        }
+        .searchbar button{
+            background:var(--accent);border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;
+        }
+
+        main{padding:36px 0}
+        .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+        .card{
+            background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(20,28,47,0.06);
+            overflow:hidden;
+        }
+        /* Asegurar contraste cuando el fondo es blanco/--card */
+        .card,
+        .card h3,
+        .card p,
+        .offer,
+        .offer h3,
+        .small-card.card,
+        .small-card.card strong,
+        form[role="search"],
+        form[onsubmit],
+        form,
+        aside,
+        aside h3,
+        aside h4,
+        .grid-2 aside,
+        .footer-grid,
+        .footer-grid strong,
+        .socials a{
+            color:var(--text-on-white);
+        }
+        /* Textos secundarios en elementos con fondo blanco */
+        .card p,
+        .offer p,
+        .small-card .small-text,
+        form label,
+        .footer-grid div{
+            color:var(--muted-on-white);
+        }
+        .card img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+        .card h3{margin:10px 0 6px;font-size:18px}
+        .card p{margin:0;color:var(--muted);font-size:14px}
+
+        .grid-2{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+        .offer{
+            background:linear-gradient(180deg, #fff 0%, #f8fbff 100%);
+            padding:18px;border-radius:12px;
+        }
+        .small-card{display:flex;gap:12px;align-items:center}
+        .small-card img{width:84px;height:64px;object-fit:cover;border-radius:8px}
+
+        footer{padding:28px 0;border-top:1px solid rgba(15,23,42,0.04);color:var(--muted)}
+        .footer-grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+        .socials a{margin-left:10px;text-decoration:none;color:var(--muted)}
+
+        @media(min-width:900px){
+            .hero{grid-template-columns:1fr 420px;align-items:center}
+            .hero-inner{padding-right:20px}
+        }
+    </style>
+</head>
+<body>
+    <!-- Header eliminado según solicitud -->
+
+    <section class="container hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+            <h1 id="hero-title">Explora. Descubre. Viaja.</h1>
+            <p>Ofrecemos paquetes personalizados, vuelos, hoteles y experiencias locales. Encuentra ofertas exclusivas y comienza tu próxima aventura hoy.</p>
+
+            <form class="searchbar" role="search" aria-label="Buscador de viajes" onsubmit="event.preventDefault(); alert('Buscar - ejemplo');">
+                <input type="text" placeholder="Destino (ej. París, Cancún)" aria-label="Destino" />
+                <select aria-label="Tipo">
+                    <option value="cualquiera">Cualquiera</option>
+                    <option value="familia">Familia</option>
+                    <option value="romantico">Romántico</option>
+                    <option value="aventura">Aventura</option>
+                </select>
+                <input type="date" aria-label="Fecha de salida" />
+                <button type="submit">Buscar</button>
+            </form>
+        </div>
+
+        <aside style="border-radius:12px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); padding:18px;">
+            <h3 style="color:white;margin:0 0 10px">Oferta del mes</h3>
+            <div style="display:grid;gap:10px">
+                <div style="background:rgba(255,255,255,0.06);padding:12px;border-radius:10px;display:flex;gap:12px;align-items:center">
+                    <img src="img" alt="Destacado" style="width:120px;height:80px;object-fit:cover;border-radius:8px">
+                    <div>
+                        <div style="font-weight:700;color:white">Islas Canarias - 30% dto</div>
+                        <div style="color:rgba(255,255,255,0.88);font-size:13px">7 noches, vuelo + hotel desde €499</div>
+                    </div>
+                </div>
+
+                <a href="#paquetes" class="cta" style="display:inline-block;text-align:center;padding:10px 12px;border-radius:10px;background:var(--accent);color:#2b2b2b;text-decoration:none;font-weight:700">Ver paquetes</a>
+            </div>
+        </aside>
+    </section>
+
+    <main class="container" id="destinos">
+        <h2 style="margin-top:0">Destinos populares</h2>
+        <div class="cards" aria-live="polite">
+            <article class="card">
+                <img src="Img" alt="París">
+                <h3>París, Francia</h3>
+                <p>Romanticismo, arte y gastronomía. Paquetes desde 4 días con guía local disponible.</p>
+            </article>
+
+            <article class="card">
+                <img src="img" alt="Cancún">
+                <h3>Cancún, México</h3>
+                <p>Playas de arena blanca, resorts todo incluido y actividades acuáticas.</p>
+            </article>
+
+            <article class="card">
+                <img src="img" alt="Marrakech">
+                <h3>Marrakech, Marruecos</h3>
+                <p>Mercados, palacios y experiencias culturales únicas.</p>
+            </article>
+
+            <article class="card">
+                <img src="Img" alt="Islandia">
+                <h3>Islandia</h3>
+                <p>Auroras boreales, cascadas y rutas por paisajes volcánicos.</p>
+            </article>
+        </div>
+
+        <section style="margin-top:28px" id="paquetes">
+            <div class="grid-2">
+                <div>
+                    <h2>Paquetes destacados</h2>
+                    <div style="display:grid;gap:12px;margin-top:12px">
+                        <div class="offer">
+                            <div style="display:flex;justify-content:space-between;align-items:center">
+                                <div>
+                                    <h3 style="margin:0 0 6px">Aventura en Costa Rica</h3>
+                                    <p style="margin:0;color:var(--muted)">10 días: canopy, surf y selva tropical.</p>
+                                </div>
+                                <div style="font-weight:800;color:var(--primary)">€1,299</div>
+                            </div>
+                        </div>
+
+                        <div class="offer">
+                            <div style="display:flex;justify-content:space-between;align-items:center">
+                                <div>
+                                    <h3 style="margin:0 0 6px">Escapada a Roma</h3>
+                                    <p style="margin:0;color:var(--muted)">4 días: arte, historia y gastronomía.</p>
+                                </div>
+                                <div style="font-weight:800;color:var(--primary)">€499</div>
+                            </div>
+                        </div>
+
+                        <div class="offer">
+                            <div style="display:flex;justify-content:space-between;align-items:center">
+                                <div>
+                                    <h3 style="margin:0 0 6px">Safari en Kenia</h3>
+                                    <p style="margin:0;color:var(--muted)">7 días: vida salvaje y lodges exclusivos.</p>
+                                </div>
+                                <div style="font-weight:800;color:var(--primary)">€2,199</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside>
+                    <h3 style="margin-top:0">Opiniones de clientes</h3>
+
+                    <div style="display:grid;gap:12px;margin-top:12px">
+                        <div class="small-card card">
+                            <img src="https://via.placeholder.com/120x80?text=Cliente" alt="Cliente satisfecho">
+                            <div>
+                                <strong>Lucía M.</strong>
+                                <div style="color:var(--muted);font-size:13px">"Reservé mi luna de miel con ellos. Todo perfecto: hoteles y traslados."</div>
+                            </div>
+                        </div>
+
+                        <div class="small-card card">
+                            <img src="https://via.placeholder.com/120x80?text=Cliente" alt="Cliente satisfecho">
+                            <div>
+                                <strong>Carlos R.</strong>
+                                <div style="color:var(--muted);font-size:13px">"Atención personalizada y precios competitivos. Muy recomendable."</div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section id="contacto" style="margin-top:28px">
+            <h2>Contacto</h2>
+            <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:12px">
+                <form style="background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(20,28,47,0.06)" onsubmit="event.preventDefault(); alert('Formulario enviado - ejemplo');">
+                    <div style="display:grid;gap:10px">
+                        <label style="font-size:13px;color:var(--muted)">Nombre<input required type="text" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef6;margin-top:6px"></label>
+                        <label style="font-size:13px;color:var(--muted)">Email<input required type="email" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef6;margin-top:6px"></label>
+                        <label style="font-size:13px;color:var(--muted)">Mensaje<textarea required rows="4" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef6;margin-top:6px"></textarea></label>
+                        <button type="submit" class="cta" style="background:var(--primary);color:white;border-radius:10px;border:0;padding:10px 12px;cursor:pointer">Enviar mensaje</button>
+                    </div>
+                </form>
+
+                <aside style="background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(20,28,47,0.06)">
+                    <h4 style="margin:0 0 8px">Oficinas</h4>
+                    <p style="margin:0;color:var(--muted)">C/ Ejemplo 123, Ciudad, País<br/>Lun - Vie: 9:00 - 18:00</p>
+                    <hr style="border:none;border-top:1px solid #f0f4f8;margin:12px 0">
+                    <p style="margin:0"><strong>Tel:</strong> +34 600 000 000<br/><strong>Email:</strong> info@agenciaviajes.example</p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <strong>Agencia Viajes</strong>
+                <div style="color:var(--muted);font-size:13px">© <span id="year"></span> Todos los derechos reservados</div>
+            </div>
+
+            <div style="display:flex;align-items:center">
+                <div class="socials" aria-label="Redes sociales">
+                    <a href="#" title="Facebook">Facebook</a>
+                    <a href="#" title="Instagram">Instagram</a>
+                    <a href="#" title="Twitter">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Año dinámico
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html></div>
